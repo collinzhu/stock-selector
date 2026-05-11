@@ -40,6 +40,141 @@ IS_LOCAL_MAC = platform.system() == "Darwin" and Path("/Applications/moomoo.app"
 
 st.set_page_config(page_title="US Stock Selector", page_icon="USD", layout="wide")
 
+st.markdown(
+    """
+    <style>
+    :root {
+        --brand-50: #E2F5FF;
+        --brand-100: #CDEEFF;
+        --brand-200: #8AD1F6;
+        --brand-300: #41AAE2;
+        --brand-400: #1A8FCD;
+        --brand-500: #0077B6;
+        --brand-600: #0062A3;
+        --brand-700: #005091;
+        --brand-800: #033A7A;
+        --brand-900: #041F56;
+        --ink: #152033;
+        --muted: #627086;
+        --line: rgba(0, 80, 145, 0.14);
+    }
+
+    .stApp {
+        background:
+            radial-gradient(circle at top left, rgba(138, 209, 246, 0.22), transparent 34rem),
+            linear-gradient(180deg, #F8FCFF 0%, #FFFFFF 42%, #F7FBFE 100%);
+        color: var(--ink);
+    }
+
+    section[data-testid="stSidebar"] {
+        background: linear-gradient(180deg, var(--brand-900) 0%, var(--brand-800) 100%);
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    section[data-testid="stSidebar"] * {
+        color: #F3FBFF !important;
+    }
+
+    section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] * {
+        color: rgba(243, 251, 255, 0.72) !important;
+    }
+
+    section[data-testid="stSidebar"] [data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(205, 238, 255, 0.28);
+        border-radius: 8px;
+    }
+
+    .block-container {
+        max-width: 1500px;
+        padding-top: 2.2rem;
+        padding-bottom: 3rem;
+    }
+
+    h1 {
+        color: var(--brand-900);
+        font-size: 2.35rem !important;
+        line-height: 1.1 !important;
+        margin-bottom: 0.25rem !important;
+    }
+
+    h2, h3 {
+        color: var(--brand-800);
+    }
+
+    [data-testid="stCaptionContainer"] {
+        color: var(--muted);
+    }
+
+    div[data-testid="stTextArea"] textarea,
+    div[data-testid="stTextInput"] input,
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+        background: rgba(255, 255, 255, 0.86);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: 0 1px 2px rgba(4, 31, 86, 0.04);
+    }
+
+    div[data-testid="stTextArea"] textarea {
+        font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+        color: var(--brand-900);
+    }
+
+    .stButton > button,
+    .stDownloadButton > button {
+        border-radius: 8px;
+        border: 1px solid rgba(0, 119, 182, 0.16);
+        box-shadow: 0 8px 18px rgba(0, 119, 182, 0.12);
+        font-weight: 700;
+    }
+
+    .stButton > button[kind="primary"] {
+        background: linear-gradient(135deg, var(--brand-500), var(--brand-600));
+        color: #FFFFFF;
+        border: 1px solid rgba(0, 119, 182, 0.32);
+    }
+
+    .stButton > button[kind="primary"]:hover {
+        background: linear-gradient(135deg, var(--brand-400), var(--brand-500));
+        color: #FFFFFF;
+        border-color: var(--brand-500);
+    }
+
+    [data-testid="stAlert"] {
+        border-radius: 8px;
+        border: 1px solid rgba(0, 119, 182, 0.16);
+    }
+
+    [data-testid="stStatus"] {
+        border-radius: 8px;
+        border-color: var(--line);
+        background: rgba(226, 245, 255, 0.46);
+    }
+
+    [data-testid="stDataFrame"] {
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        overflow: hidden;
+        box-shadow: 0 14px 34px rgba(4, 31, 86, 0.08);
+        background: #FFFFFF;
+    }
+
+    [data-testid="stDataFrame"] [role="columnheader"] {
+        background: var(--brand-50);
+        color: var(--brand-900);
+    }
+
+    code {
+        color: var(--brand-700);
+        background: rgba(226, 245, 255, 0.72);
+        border-radius: 6px;
+        padding: 0.12rem 0.34rem;
+    }
+    </style>
+    """,
+    unsafe_allow_html=True,
+)
+
 if "scan_rows" not in st.session_state:
     st.session_state["scan_rows"] = None
 if "scan_errors" not in st.session_state:
